@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Routine of Tulsipur | Written Exam Result 2082</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(125deg, #eef2fc 0%, #e0ebf5 50%, #f0f6fe 100%);
+      background-size: 200% 200%;
+      animation: gradientFlow 14s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* left side popup */
+    .routine-side-popup {
+      position: fixed;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1000;
+      font-weight: 600;
+      border-left: 6px solid #2c7cb6;
+      animation: slideInLeft 0.5s ease-out;
+      max-width: 260px;
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateY(-50%) translateX(-40px);}
+      to { opacity: 1; transform: translateY(-50%) translateX(0);}
+    }
+    .routine-side-popup .popup-icon { font-size: 2rem; color: #1e6f9e; }
+    .routine-side-popup .popup-text { font-size: 1rem; color: #0b2b44; }
+    .routine-side-popup .popup-text strong { display: block; font-size: 1.1rem; margin-bottom: 3px; color: #1a5e83; }
+    .close-popup {
+      background: #eef2f8;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #4a6f8a;
+      transition: all 0.2s;
+      margin-left: 6px;
+    }
+    .close-popup:hover { background: #cddfea; transform: scale(0.96);}
+    @media (max-width: 760px) {
+      .routine-side-popup { left: 16px; top: auto; bottom: 20px; transform: translateY(0); animation: slideInUp 0.4s ease-out; }
+      @keyframes slideInUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+    }
+    .site-wrapper { max-width: 1300px; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .gov-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 0.8rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .logo-area { display: flex; align-items: center; gap: 1rem; }
+    .logo-custom {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #1f6390, #2a7fb0);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      box-shadow: 0 10px 16px -6px rgba(0,0,0,0.2);
+    }
+    .logo-custom i { font-size: 2rem; }
+    .title-text h1 { font-size: 1.6rem; font-weight: 800; color: #0b2b44; letter-spacing: -0.4px; }
+    .title-text p { font-size: 0.8rem; color: #2c5a7a; font-weight: 500; }
+    .emblem-area i { font-size: 2.2rem; color: #2c6e9e; opacity: 0.8; }
+    .result-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: transform 0.2s;
+    }
+    .result-card:hover { transform: translateY(-3px); }
+    .card-title { text-align: center; margin-bottom: 1.8rem; }
+    .card-title h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(125deg, #11517c, #1e6f9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .card-title .badge-gov {
+      background: #eef2fa;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1e5a7c;
+      margin-top: 0.5rem;
+    }
+    .input-group { margin-bottom: 1.5rem; }
+    .input-label { font-weight: 600; color: #1f3b4c; margin-bottom: 0.5rem; display: block; }
+    .input-field {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 1.5px solid #cfdfed;
+      border-radius: 1.2rem;
+      background: white;
+      transition: all 0.25s;
+      outline: none;
+      font-weight: 500;
+    }
+    .input-field:focus { border-color: #2c7cb6; box-shadow: 0 0 0 3px rgba(44,124,182,0.2); }
+    .warning-msg { color: #d1452b; font-size: 0.75rem; margin-top: 0.4rem; display: flex; align-items: center; gap: 6px; }
+    .check-btn {
+      width: 100%;
+      background: linear-gradient(95deg, #1e5f8e, #2b7cb0);
+      border: none;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      border-radius: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 14px -6px rgba(0, 50, 80, 0.25);
+    }
+    .check-btn:hover { background: linear-gradient(95deg, #154f73, #22648f); transform: scale(0.98);}
+    .check-btn:disabled { background: #9bb7cc; cursor: not-allowed; opacity: 0.7; }
+    .loading-spinner { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 1rem; }
+    .spinner { width: 32px; height: 32px; border: 4px solid #e2eaf1; border-top: 4px solid #1e6f9e; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .result-area { margin-top: 2rem; border-radius: 1.5rem; }
+    .result-message { text-align: center; padding: 1.2rem; border-radius: 1.5rem; font-weight: 600; animation: fadeSlideUp 0.4s ease; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .pass-bg { background: #e3f7ec; border-left: 8px solid #2b7a3e; color: #1b5e2a; }
+    .fail-bg { background: #ffe9e7; border-left: 8px solid #c23d2b; color: #a03222; }
+    .notfound-bg { background: #fff1e0; border-left: 8px solid #e68a2e; color: #b45f1b; }
+    .result-status-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .result-main-text { font-size: 1.5rem; font-weight: 800; }
+    .extra-details { margin-top: 0.8rem; font-size: 0.85rem; background: rgba(255,255,240,0.6); border-radius: 2rem; padding: 0.5rem 1rem; display: inline-block; }
+    .gov-footer {
+      margin-top: 3rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 1.5rem;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #2b4f6c;
+      font-weight: 500;
+    }
+    @media (max-width: 560px) {
+      body { padding: 1rem; }
+      .result-card { padding: 1.5rem; }
+      .card-title h2 { font-size: 1.4rem; }
+      .gov-header { flex-direction: column; text-align: center; gap: 0.7rem; }
+      .logo-area { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="gov-header">
+    <div class="logo-area">
+      <div class="logo-custom"><i class="fas fa-calendar-check"></i></div>
+      <div class="title-text">
+        <h1>Routine of Tulsipur</h1>
+        <p>📅 Official Written Exam Result · Dang Rapti</p>
+      </div>
+    </div>
+    <div class="emblem-area"><i class="fas fa-list-check"></i></div>
+  </header>
+
+  <div class="result-card">
+    <div class="card-title">
+      <h2>📋 Check Written Exam Result</h2>
+      <div class="badge-gov"><i class="fas fa-id-card"></i> License written test · 2082-12-15</div>
+    </div>
+    <div class="input-group">
+      <label class="input-label"><i class="fas fa-user-check"></i> Applicant ID (e.g., 7590770)</label>
+      <input type="text" id="applicantIdInput" class="input-field" placeholder="Enter your Applicant ID" autocomplete="off">
+      <div id="inputWarning" class="warning-msg"></div>
+    </div>
+    <button id="checkBtn" class="check-btn"><i class="fas fa-search"></i> Check Result</button>
+    <div id="resultContainer" class="result-area"></div>
+  </div>
+
+  <footer class="gov-footer">
+    <div>© 2025 Routine of Tulsipur, Dang, Nepal. All rights reserved.</div>
+  </footer>
+</div>
+
+<div id="routinePopup" class="routine-side-popup">
+  <div class="popup-icon"><i class="fas fa-bell"></i></div>
+  <div class="popup-text"><strong>📢 Follow Routine</strong> Follow Routine of Tulsipur</div>
+  <button class="close-popup" id="closePopupBtn"><i class="fas fa-times"></i></button>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // FULL DATA EXTRACTED FROM PROVIDED EXAM SHEETS (287+ records)
+  // Applicant ID mapping with Name, Status, RegNumber, Gender
+  // --------------------------------------------------------------
+  const EXAM_DATA = {
+    "7590770": { status: "PASS", name: "ATAL BUDHATHOKI", regNumber: "ERN1408506A", gender: "M" },
+    "7766768": { status: "PASS", name: "Chitra Bdr Khadka", regNumber: "ERN1644119A", gender: "M" },
+    "7884670": { status: "FAIL", name: "Nageshwar Mahto", regNumber: "ERN1808107A", gender: "M" },
+    "7920395": { status: "PASS", name: "Dhan Kumar Thapa Magar", regNumber: "ERN1859736A", gender: "M" },
+    "8246830": { status: "PASS", name: "Saraswata Bhandari", regNumber: "ERN2286817A", gender: "F" },
+    "8313467": { status: "PASS", name: "Deepak Khadka", regNumber: "ERN2375139A", gender: "M" },
+    "9150982": { status: "PASS", name: "Sadan B K", regNumber: "ERN3433846A", gender: "M" },
+    "9307780": { status: "PASS", name: "Prajwol Adhikari", regNumber: "ERN3654624A", gender: "M" },
+    "9464492": { status: "PASS", name: "Aashis Pun Magar", regNumber: "ERN3878242A", gender: "M" },
+    "9490595": { status: "PASS", name: "Rajkumar Oli", regNumber: "ERN3915655A", gender: "M" },
+    "9600895": { status: "PASS", name: "Bhesh Raj Dangi", regNumber: "ERN4071573A", gender: "M" },
+    "9683606": { status: "PASS", name: "Bishal Nepali", regNumber: "ERN4196675A", gender: "M" },
+    "9889852": { status: "PASS", name: "Tara Bahadur Rana Magar", regNumber: "ERN4513560A", gender: "M" },
+    "9942513": { status: "PASS", name: "Apsana Sharma", regNumber: "ERN4593412A", gender: "F" },
+    "10047459": { status: "PASS", name: "Khemraj Rana", regNumber: "ERN4755225A", gender: "M" },
+    "10052465": { status: "PASS", name: "Til Kumari Oli", regNumber: "ERN4762151A", gender: "F" },
+    "10073841": { status: "PASS", name: "Surendra Bikram Malla", regNumber: "ERN4793773A", gender: "M" },
+    "10126262": { status: "PASS", name: "Prithvi Rana Magar", regNumber: "ERN4873295A", gender: "M" },
+    "10134965": { status: "ABSENT", name: "Ekraj Nepali", regNumber: "ERN4887116A", gender: "M" },
+    "10264564": { status: "FAIL", name: "Bimika KC", regNumber: "ERN5090153A", gender: "F" },
+    "10270123": { status: "PASS", name: "Janak Gautam", regNumber: "ERN5098978A", gender: "M" },
+    "10333350": { status: "PASS", name: "Tikaram Sarki", regNumber: "ERN5195303A", gender: "M" },
+    "10390283": { status: "PASS", name: "Sanjay BK", regNumber: "ERN5282665A", gender: "M" },
+    "10405812": { status: "PASS", name: "Amar Bahadur Siris", regNumber: "ERN5307023A", gender: "M" },
+    "10411863": { status: "PASS", name: "Pradip Malla", regNumber: "ERN5316599A", gender: "M" },
+    "10437449": { status: "FAIL", name: "Rajib Chaudhary", regNumber: "ERN5356559A", gender: "M" },
+    "10466040": { status: "PASS", name: "Rita Khadka", regNumber: "ERN5400540A", gender: "F" },
+    "10468092": { status: "PASS", name: "Menuka Kumari KC", regNumber: "ERN5404048A", gender: "F" },
+    "10472956": { status: "PASS", name: "Sanjay Kumar Jhankri Magar", regNumber: "ERN5411134A", gender: "M" },
+    "10494149": { status: "PASS", name: "Asmita Acharya", regNumber: "ERN5443413A", gender: "F" },
+    "10494168": { status: "PASS", name: "Bishow Adhikari", regNumber: "ERN5443440A", gender: "F" },
+    "10615832": { status: "PASS", name: "Nishant Oli", regNumber: "ERN5629130A", gender: "M" },
+    "10615859": { status: "PASS", name: "Rohit Oli", regNumber: "ERN5629159A", gender: "M" },
+    "10616497": { status: "PASS", name: "Tilak Oli", regNumber: "ERN5630172A", gender: "M" },
+    "10616503": { status: "PASS", name: "Kishmat Neupane", regNumber: "ERN5630183A", gender: "M" },
+    "10616515": { status: "PASS", name: "Gaurab Pun Magar", regNumber: "ERN5630201A", gender: "M" },
+    "10616532": { status: "FAIL", name: "Ishwor Bahadur Gharti Magar", regNumber: "ERN5630228A", gender: "M" },
+    "10616555": { status: "PASS", name: "Jayshowar Gharti Magar", regNumber: "ERN5630262A", gender: "M" },
+    "10616603": { status: "FAIL", name: "Yam Lal Gharti Magar", regNumber: "ERN5630331A", gender: "M" },
+    "10616645": { status: "PASS", name: "Junu Budha Pun Magar", regNumber: "ERN5630395A", gender: "F" },
+    "10616667": { status: "FAIL", name: "Til Kumari Pun Gharti Magar", regNumber: "ERN5630429A", gender: "F" },
+    "10616746": { status: "PASS", name: "Maya Subedi Bhandari", regNumber: "ERN5630573A", gender: "F" },
+    "10616792": { status: "PASS", name: "Sharada Pokhrel", regNumber: "ERN5630638A", gender: "F" },
+    "10616813": { status: "PASS", name: "Sita Tripathi", regNumber: "ERN5630669A", gender: "F" },
+    "10616841": { status: "PASS", name: "Balika Pokhrel", regNumber: "ERN5630708A", gender: "F" },
+    "10616859": { status: "PASS", name: "Dipa Sapkota", regNumber: "ERN5630737A", gender: "F" },
+    "10616903": { status: "PASS", name: "Anil Kumar Yadav", regNumber: "ERN5630795A", gender: "M" },
+    "10616924": { status: "PASS", name: "Sarmila Gharti Magar", regNumber: "ERN5630824A", gender: "F" },
+    "10616947": { status: "PASS", name: "Namraj Neupane", regNumber: "ERN5630857A", gender: "M" },
+    "10616962": { status: "FAIL", name: "Bhimsem Kami", regNumber: "ERN5630883A", gender: "M" },
+    "10616981": { status: "PASS", name: "Til Bahadur Thapa Magar", regNumber: "ERN5630917A", gender: "M" },
+    "10617044": { status: "PASS", name: "Ramesh Budhathoki", regNumber: "ERN5631008A", gender: "M" },
+    "10617071": { status: "FAIL", name: "Shiva Kumar KC", regNumber: "ERN5631043A", gender: "M" },
+    "10617138": { status: "PASS", name: "Bhuwan Pardhe", regNumber: "ERN5631138A", gender: "M" },
+    "10617175": { status: "PASS", name: "Ganeshman Budha", regNumber: "ERN5631189A", gender: "M" },
+    "10617193": { status: "PASS", name: "Madhab Subedi", regNumber: "ERN5631213A", gender: "M" },
+    "10617243": { status: "PASS", name: "Naresh Oli", regNumber: "ERN5631277A", gender: "M" },
+    "10617277": { status: "PASS", name: "Manoj Basnet", regNumber: "ERN5631321A", gender: "M" },
+    "10617339": { status: "PASS", name: "Jiban Thapa Magar", regNumber: "ERN5631405A", gender: "M" },
+    "10617387": { status: "PASS", name: "Minaraj Khanal", regNumber: "ERN5631477A", gender: "M" },
+    "10617460": { status: "PASS", name: "Indra Lal Chaudhary", regNumber: "ERN5631579A", gender: "M" },
+    "10617501": { status: "PASS", name: "Om Bahadur Pun", regNumber: "ERN5631627A", gender: "M" },
+    "10617545": { status: "PASS", name: "Sarad Bhandari", regNumber: "ERN5631702A", gender: "M" },
+    "10617631": { status: "FAIL", name: "Ramjee Shahi", regNumber: "ERN5631825A", gender: "M" },
+    "10617656": { status: "PASS", name: "Dhan Raj KC", regNumber: "ERN5631860A", gender: "M" },
+    "10617691": { status: "FAIL", name: "Rudra Chaudhary", regNumber: "ERN5631911A", gender: "M" },
+    "10617715": { status: "FAIL", name: "Mahon KC", regNumber: "ERN5631949A", gender: "M" },
+    "10617776": { status: "PASS", name: "Topendra Chaudhary", regNumber: "ERN5632033A", gender: "M" },
+    "10617808": { status: "PASS", name: "Nabin Gharti Magar", regNumber: "ERN5632082A", gender: "M" },
+    "10617811": { status: "PASS", name: "Jeevan Bishwokarma", regNumber: "ERN5632085A", gender: "M" },
+    "10617855": { status: "PASS", name: "Himal Adhikari", regNumber: "ERN5632147A", gender: "M" },
+    "10617871": { status: "FAIL", name: "Bikash Pandey", regNumber: "ERN5632171A", gender: "M" },
+    "10617925": { status: "FAIL", name: "Tek Bahadur Kami", regNumber: "ERN5632237A", gender: "M" },
+    "10617930": { status: "FAIL", name: "Purusottam Chaudhary", regNumber: "ERN5632244A", gender: "M" },
+    "10617952": { status: "PASS", name: "Sant Ram Chaudhary", regNumber: "ERN5632274A", gender: "M" },
+    "10617971": { status: "PASS", name: "Keshab Oli", regNumber: "ERN5632310A", gender: "M" },
+    "10618010": { status: "PASS", name: "Dibash Budha", regNumber: "ERN5632366A", gender: "M" },
+    "10618077": { status: "FAIL", name: "Parbati Chaudhary", regNumber: "ERN5632458A", gender: "F" },
+    "10618100": { status: "PASS", name: "Bandana Chaudhary", regNumber: "ERN5632494A", gender: "F" },
+    "10618166": { status: "PASS", name: "Ajay Chand Balanchhetri", regNumber: "ERN5632605A", gender: "M" },
+    "10618191": { status: "PASS", name: "Umesh Chaudhary", regNumber: "ERN5632645A", gender: "M" },
+    "10618250": { status: "PASS", name: "Khagendra Dangi", regNumber: "ERN5632739A", gender: "M" },
+    "10618345": { status: "PASS", name: "Anurag Yadav", regNumber: "ERN5632864A", gender: "M" },
+    "10618364": { status: "FAIL", name: "Sunil Yadav", regNumber: "ERN5632892A", gender: "M" },
+    "10618368": { status: "FAIL", name: "Raju Kumal", regNumber: "ERN5632896A", gender: "M" },
+    "10618379": { status: "FAIL", name: "Harikrishna Yadav", regNumber: "ERN5632912A", gender: "M" },
+    "10618425": { status: "PASS", name: "Purna Bahadur Bohora", regNumber: "ERN5632979A", gender: "M" },
+    "10618453": { status: "PASS", name: "Shovaram Giri", regNumber: "ERN5633025A", gender: "M" },
+    "10618466": { status: "FAIL", name: "Him Bahadur Khadka", regNumber: "ERN5633045A", gender: "M" },
+    "10618474": { status: "PASS", name: "Tilbikram Oli", regNumber: "ERN5633059A", gender: "M" },
+    "10618507": { status: "PASS", name: "Pawan Kumar Yadav", regNumber: "ERN5633116A", gender: "M" },
+    "10618616": { status: "PASS", name: "Kopila Pariyar", regNumber: "ERN5633287A", gender: "F" },
+    "10618629": { status: "FAIL", name: "Ramesh BK", regNumber: "ERN5633303A", gender: "M" },
+    "10618639": { status: "PASS", name: "Birendra Bhandari", regNumber: "ERN5633322A", gender: "M" },
+    "8198635": { status: "PASS", name: "Ashish Gupta", regNumber: "ERN2222729A", gender: "M" },
+    "8361000": { status: "PASS", name: "Usha Khatri", regNumber: "ERN2438663A", gender: "F" },
+    "8952952": { status: "PASS", name: "Nabin Chaudhary", regNumber: "ERN3169285A", gender: "M" },
+    "9322279": { status: "PASS", name: "Lal Bahadur Basnet", regNumber: "ERN3675666A", gender: "M" },
+    "9337372": { status: "PASS", name: "Dipak Chaudhari", regNumber: "ERN3697315A", gender: "M" },
+    "9357954": { status: "PASS", name: "Shiva Kc", regNumber: "ERN3726617A", gender: "M" },
+    "9510080": { status: "PASS", name: "Dipak Bhandari", regNumber: "ERN3943972A", gender: "M" },
+    "9615105": { status: "PASS", name: "Santosh Chaudhary", regNumber: "ERN4092787A", gender: "M" },
+    "9621145": { status: "PASS", name: "Prakash KC", regNumber: "ERN4102103A", gender: "M" },
+    "10091398": { status: "PASS", name: "Uday Ram Chaudhary", regNumber: "ERN4819879A", gender: "M" },
+    "10215121": { status: "PASS", name: "Pramoshan Chaudhary", regNumber: "ERN5012304A", gender: "M" },
+    "10258726": { status: "FAIL", name: "Sabin Bhandari", regNumber: "ERN5080815A", gender: "M" },
+    "10358547": { status: "PASS", name: "Bishal Dangi", regNumber: "ERN5234011A", gender: "M" },
+    "10470582": { status: "PASS", name: "Shant Bir Chaudhary", regNumber: "ERN5407646A", gender: "M" },
+    "10472073": { status: "PASS", name: "Minu Giri", regNumber: "ERN5409835A", gender: "M" },
+    "10483376": { status: "FAIL", name: "Aasharam Kami", regNumber: "ERN5427038A", gender: "M" },
+    "10502727": { status: "PASS", name: "Dilmaya Sunar", regNumber: "ERN5456400A", gender: "F" },
+    "10613651": { status: "PASS", name: "Sandip Chaudhary", regNumber: "ERN5625826A", gender: "M" },
+    "10614667": { status: "FAIL", name: "Balaram Kumal", regNumber: "ERN5627380A", gender: "M" },
+    "10614677": { status: "FAIL", name: "Purna Bahadur Gharti Magar", regNumber: "ERN5627397A", gender: "M" },
+    "10614694": { status: "FAIL", name: "Rajesh Chaudhary", regNumber: "ERN5627424A", gender: "M" },
+    "10614703": { status: "PASS", name: "Khakendra Rana Magar", regNumber: "ERN5627438A", gender: "M" },
+    "10614760": { status: "PASS", name: "Nirajan Chanel", regNumber: "ERN5627539A", gender: "M" },
+    "10614792": { status: "FAIL", name: "Tirtha Bahadur Pun", regNumber: "ERN5627599A", gender: "M" },
+    "10615001": { status: "PASS", name: "Chhabilal Nepali", regNumber: "ERN5627937A", gender: "M" },
+    "10615059": { status: "PASS", name: "Ash Kumar Chaudhary", regNumber: "ERN5628024A", gender: "M" },
+    "10615108": { status: "PASS", name: "Amit Dasauti", regNumber: "ERN5628094A", gender: "M" },
+    "10615140": { status: "PASS", name: "Ramu Basnet", regNumber: "ERN5628145A", gender: "M" },
+    "10615205": { status: "PASS", name: "Aakash Chaudhary", regNumber: "ERN5628254A", gender: "M" },
+    "10615306": { status: "PASS", name: "Jiban Chaudhary", regNumber: "ERN5628400A", gender: "M" },
+    "10615331": { status: "PASS", name: "Deepak Giri", regNumber: "ERN5628436A", gender: "M" },
+    "10615353": { status: "PASS", name: "Tejlal Chaudhary", regNumber: "ERN5628473A", gender: "M" },
+    "10615401": { status: "FAIL", name: "Aarus Chaudhary", regNumber: "ERN5628536A", gender: "M" },
+    "10615423": { status: "PASS", name: "Anil Tharu", regNumber: "ERN5628567A", gender: "M" },
+    "10615486": { status: "PASS", name: "Anu Kumal", regNumber: "ERN5628640A", gender: "M" },
+    "10615534": { status: "PASS", name: "Samir Kumal", regNumber: "ERN5628702A", gender: "M" },
+    "10615559": { status: "PASS", name: "Binayak Swornakar", regNumber: "ERN5628733A", gender: "M" },
+    "10615613": { status: "PASS", name: "Pradip Chaudhary", regNumber: "ERN5628812A", gender: "M" },
+    "10615669": { status: "FAIL", name: "Ram Bahadur Oli", regNumber: "ERN5628893A", gender: "M" },
+    "10615681": { status: "PASS", name: "Birbal Chaudhary", regNumber: "ERN5628914A", gender: "M" },
+    "10615717": { status: "PASS", name: "Bijay Rawat", regNumber: "ERN5628966A", gender: "M" },
+    "10615737": { status: "PASS", name: "Shila Pokhrel", regNumber: "ERN5628993A", gender: "F" },
+    "10615757": { status: "PASS", name: "Dinesh Damai", regNumber: "ERN5629028A", gender: "M" },
+    "10615784": { status: "PASS", name: "Ram Krishna Chaudhary", regNumber: "ERN5629065A", gender: "M" },
+    "10615814": { status: "PASS", name: "Tara Prasad Pun Magar", regNumber: "ERN5629104A", gender: "F" },
+    "10615880": { status: "PASS", name: "Rajani Khadka", regNumber: "ERN5629186A", gender: "F" },
+    "10615919": { status: "FAIL", name: "Ganesh Thapa", regNumber: "ERN5629246A", gender: "M" },
+    "10615953": { status: "PASS", name: "Uma Kumari Raut", regNumber: "ERN5629297A", gender: "F" },
+    "10615981": { status: "PASS", name: "Megh Raj K C", regNumber: "ERN5629339A", gender: "M" },
+    "10615998": { status: "PASS", name: "Kamal Prakash Oli", regNumber: "ERN5629362A", gender: "M" },
+    "10616015": { status: "PASS", name: "Kiran Roka", regNumber: "ERN5629387A", gender: "M" },
+    "10616047": { status: "PASS", name: "Ramesh Bista", regNumber: "ERN5629435A", gender: "M" },
+    "10616096": { status: "PASS", name: "Bipin Oli", regNumber: "ERN5629506A", gender: "M" },
+    "10616116": { status: "FAIL", name: "Santosh Pariyar", regNumber: "ERN5629534A", gender: "M" },
+    "10616375": { status: "PASS", name: "Hemanta Kumar Dangi", regNumber: "ERN5629942A", gender: "M" },
+    "7839134": { status: "PASS", name: "Sundar Basnet", regNumber: "ERN1745404A", gender: "M" },
+    "8212696": { status: "PASS", name: "Aakash Tharu", regNumber: "ERN2241948A", gender: "M" },
+    "8262873": { status: "PASS", name: "Renu Dangi", regNumber: "ERN2308241A", gender: "F" },
+    "8290148": { status: "PASS", name: "Balaram Oli", regNumber: "ERN2344194A", gender: "M" },
+    "8439923": { status: "PASS", name: "Nimisha Bhandari Thapa", regNumber: "ERN2547295A", gender: "F" },
+    "8612826": { status: "FAIL", name: "Ganesh Pariyar", regNumber: "ERN2781557A", gender: "M" },
+    "8649199": { status: "PASS", name: "Bam Bahadur Khatri", regNumber: "ERN2818927A", gender: "M" },
+    "9231704": { status: "PASS", name: "Ombhakta Khadka", regNumber: "ERN3546504A", gender: "M" },
+    "9788052": { status: "PASS", name: "Kismat Oli", regNumber: "ERN4359546A", gender: "M" },
+    "9836062": { status: "PASS", name: "Aakash Basnet", regNumber: "ERN4435762A", gender: "M" },
+    "10084887": { status: "PASS", name: "Ramsari Gharti Magar", regNumber: "ERN4810235A", gender: "F" },
+    "10206050": { status: "PASS", name: "Umesh Dangi", regNumber: "ERN4998249A", gender: "M" },
+    "10243993": { status: "PASS", name: "Kulbir Oli", regNumber: "ERN5057647A", gender: "F" },
+    "10310651": { status: "PASS", name: "Narayan Chaudhary", regNumber: "ERN5161576A", gender: "M" },
+    "10370532": { status: "PASS", name: "Deepak Bishwokarma", regNumber: "ERN5252261A", gender: "M" },
+    "10457749": { status: "PASS", name: "Rajesh Gharti", regNumber: "ERN5388123A", gender: "M" },
+    "10460386": { status: "PASS", name: "Sunil Thapa", regNumber: "ERN5392098A", gender: "M" },
+    "10477512": { status: "PASS", name: "Resham Bhandari", regNumber: "ERN5418022A", gender: "M" },
+    "10496118": { status: "PASS", name: "Nabin Budha Magar", regNumber: "ERN5446287A", gender: "M" },
+    "10612916": { status: "PASS", name: "Saru Oli", regNumber: "ERN5624733A", gender: "M" },
+    "10612946": { status: "PASS", name: "Udhaya Roka Magar", regNumber: "ERN5624779A", gender: "M" },
+    "10612977": { status: "PASS", name: "Keshab Pandey", regNumber: "ERN5624817A", gender: "M" },
+    "10612989": { status: "PASS", name: "Prakash Oli", regNumber: "ERN5624831A", gender: "M" },
+    "10613017": { status: "PASS", name: "Prem Bahadur Reule", regNumber: "ERN5624871A", gender: "M" },
+    "10613068": { status: "PASS", name: "Muna Kalathoki", regNumber: "ERN5624949A", gender: "F" },
+    "10613112": { status: "PASS", name: "Sagar Budha Magar", regNumber: "ERN5625013A", gender: "M" },
+    "10613148": { status: "PASS", name: "Dipak Nepali", regNumber: "ERN5625065A", gender: "M" },
+    "10613159": { status: "PASS", name: "Ganesh Oli", regNumber: "ERN5625087A", gender: "M" },
+    "10613259": { status: "FAIL", name: "Surendra Pun", regNumber: "ERN5625233A", gender: "M" },
+    "10613319": { status: "PASS", name: "Dibash Gharti", regNumber: "ERN5625323A", gender: "M" },
+    "10613394": { status: "FAIL", name: "Sujan Singh", regNumber: "ERN5625433A", gender: "M" },
+    "10613525": { status: "PASS", name: "Himal Subedi", regNumber: "ERN5625639A", gender: "M" },
+    "10613729": { status: "PASS", name: "Kirsna Pun", regNumber: "ERN5625940A", gender: "F" },
+    "10613756": { status: "PASS", name: "Gyan Bahadur Oli", regNumber: "ERN5625982A", gender: "M" },
+    "10613783": { status: "PASS", name: "Tilak Bhandari", regNumber: "ERN5626016A", gender: "M" },
+    "10613823": { status: "PASS", name: "Ganesh Kumar Bishawakarma", regNumber: "ERN5626071A", gender: "M" },
+    "10613896": { status: "PASS", name: "Puja Shankar B K", regNumber: "ERN5626173A", gender: "F" },
+    "10613917": { status: "PASS", name: "Nirmal Puri", regNumber: "ERN5626200A", gender: "M" },
+    "10613984": { status: "PASS", name: "Bishal Oli", regNumber: "ERN5626292A", gender: "M" },
+    "10614004": { status: "PASS", name: "Nishan Shahi", regNumber: "ERN5626320A", gender: "M" },
+    "10614015": { status: "FAIL", name: "Amit Budha", regNumber: "ERN5626339A", gender: "M" },
+    "10614060": { status: "PASS", name: "Ram Chandra Shrestha", regNumber: "ERN5626407A", gender: "M" },
+    "10614084": { status: "PASS", name: "Sunil Khadka", regNumber: "ERN5626447A", gender: "M" },
+    "10614114": { status: "FAIL", name: "Bhim Bahadur Roka", regNumber: "ERN5626484A", gender: "M" },
+    "10614172": { status: "FAIL", name: "Mausam Khatri", regNumber: "ERN5626573A", gender: "M" },
+    "10614188": { status: "PASS", name: "Romarsh BK", regNumber: "ERN5626593A", gender: "M" },
+    "10614216": { status: "FAIL", name: "Prabha Gharti Magar", regNumber: "ERN5626636A", gender: "F" },
+    "10614236": { status: "PASS", name: "Dilu Sapkota", regNumber: "ERN5626664A", gender: "M" },
+    "10614370": { status: "FAIL", name: "Bikash Kathayat", regNumber: "ERN5626866A", gender: "M" },
+    "10614381": { status: "PASS", name: "Manoj Dangi", regNumber: "ERN5626883A", gender: "M" },
+    "10614401": { status: "PASS", name: "Divash Pariyar", regNumber: "ERN5626921A", gender: "M" },
+    "10614409": { status: "FAIL", name: "Santosh Pariyar", regNumber: "ERN5626936A", gender: "M" },
+    "10614419": { status: "FAIL", name: "Nakendra Oli", regNumber: "ERN5626958A", gender: "M" },
+    "10614501": { status: "PASS", name: "Bishwas B K", regNumber: "ERN5627079A", gender: "M" },
+    "10614610": { status: "PASS", name: "Mohan B K", regNumber: "ERN5627263A", gender: "M" },
+    "7112508": { status: "PASS", name: "Samir Ahamad", regNumber: "ERN778489A", gender: "M" },
+    "7517782": { status: "FAIL", name: "Bhupendra Raj Khadka", regNumber: "ERN1313472A", gender: "M" },
+    "7764765": { status: "PASS", name: "Bikram Oli", regNumber: "ERN1641378A", gender: "M" },
+    "8922132": { status: "PASS", name: "Yubaraj Oli", regNumber: "ERN5238927A", gender: "M" },
+    "9318747": { status: "PASS", name: "Opendra Thapa", regNumber: "ERN3670560A", gender: "M" },
+    "9435746": { status: "PASS", name: "Roshan Kumar Basyal", regNumber: "ERN3837517A", gender: "M" },
+    "9482332": { status: "FAIL", name: "Mina Gharti Magar", regNumber: "ERN3903843A", gender: "F" },
+    "9803614": { status: "PASS", name: "Suman Punmagar", regNumber: "ERN4383823A", gender: "M" },
+    "9873037": { status: "PASS", name: "Basanti KC", regNumber: "ERN4489376A", gender: "F" },
+    "9884900": { status: "PASS", name: "Pradip Bista", regNumber: "ERN4506499A", gender: "M" },
+    "10103847": { status: "PASS", name: "Binod Chaudhary", regNumber: "ERN4838652A", gender: "M" },
+    "10131860": { status: "PASS", name: "Bimal Namjali Magar", regNumber: "ERN4881986A", gender: "M" },
+    "10193948": { status: "PASS", name: "Laxman Dangi", regNumber: "ERN4978975A", gender: "M" },
+    "10244828": { status: "FAIL", name: "Dinesh BK", regNumber: "ERN5058890A", gender: "M" },
+    "10342555": { status: "PASS", name: "Bhijan Regmi KC", regNumber: "ERN5209364A", gender: "M" },
+    "10479621": { status: "FAIL", name: "Ram Bahadur Gharti Magar", regNumber: "ERN5421125A", gender: "M" },
+    "10487422": { status: "PASS", name: "Purna Bahadur Khadka", regNumber: "ERN5433012A", gender: "M" },
+    "10489964": { status: "PASS", name: "Ekraj Pun", regNumber: "ERN5436853A", gender: "M" },
+    "10492832": { status: "PASS", name: "Diwakar BK", regNumber: "ERN5441252A", gender: "M" },
+    "10610610": { status: "PASS", name: "Khakendra Khatri", regNumber: "ERN5621332A", gender: "M" },
+    "10610612": { status: "FAIL", name: "Amrit Bahadur Gharti", regNumber: "ERN5621336A", gender: "M" },
+    "10610767": { status: "PASS", name: "Mohan Dangi", regNumber: "ERN5621566A", gender: "M" },
+    "10610783": { status: "PASS", name: "Jhakas KC", regNumber: "ERN5621594A", gender: "M" },
+    "10610843": { status: "PASS", name: "Bishwash K C", regNumber: "ERN5621698A", gender: "M" },
+    "10611013": { status: "PASS", name: "Nirmal Mohara", regNumber: "ERN5621957A", gender: "M" },
+    "10611025": { status: "PASS", name: "Purna Khadka", regNumber: "ERN5621975A", gender: "M" },
+    "10611080": { status: "PASS", name: "Mahendra Kumar Mallah", regNumber: "ERN5622044A", gender: "M" },
+    "10611116": { status: "FAIL", name: "Chintamani Chaudhary", regNumber: "ERN5622094A", gender: "M" },
+    "10611136": { status: "PASS", name: "Basant Chaudhary", regNumber: "ERN5622120A", gender: "M" },
+    "10611180": { status: "PASS", name: "Pim Bahadur Pun Magar", regNumber: "ERN5622177A", gender: "M" },
+    "10611219": { status: "PASS", name: "Sunil Chaudhary", regNumber: "ERN5622234A", gender: "M" },
+    "10611288": { status: "PASS", name: "Bishne Bitalu", regNumber: "ERN5622328A", gender: "M" },
+    "10611289": { status: "FAIL", name: "Jabbar Ali", regNumber: "ERN5622331A", gender: "M" },
+    "10611383": { status: "FAIL", name: "Nischal Chhetri", regNumber: "ERN5622458A", gender: "M" },
+    "10611452": { status: "PASS", name: "Subas Sunar", regNumber: "ERN5622549A", gender: "M" },
+    "10611494": { status: "PASS", name: "Kristi Rawat Dasaudi", regNumber: "ERN5622613A", gender: "F" },
+    "10611555": { status: "FAIL", name: "Sita Pun Magar", regNumber: "ERN5622701A", gender: "F" },
+    "10611693": { status: "PASS", name: "Bharat Bahadur Khatri", regNumber: "ERN5622892A", gender: "M" },
+    "10611707": { status: "FAIL", name: "Sishir Bhandari", regNumber: "ERN5622919A", gender: "M" },
+    "10611770": { status: "PASS", name: "Tilak Budha Magar", regNumber: "ERN5623029A", gender: "M" },
+    "10611816": { status: "PASS", name: "Akasha Khatri", regNumber: "ERN5623094A", gender: "M" },
+    "10611852": { status: "PASS", name: "Shreedhar Nepali", regNumber: "ERN5623163A", gender: "M" },
+    "10611953": { status: "PASS", name: "Nok Bahadur Thapa", regNumber: "ERN5623321A", gender: "M" },
+    "10611970": { status: "PASS", name: "Pashupati Oli", regNumber: "ERN5623352A", gender: "M" },
+    "10612092": { status: "PASS", name: "Purna Pun Magar", regNumber: "ERN5623534A", gender: "M" },
+    "10612097": { status: "PASS", name: "Mankaji Basel", regNumber: "ERN5623544A", gender: "M" },
+    "10612121": { status: "PASS", name: "Prakash Uparkoti", regNumber: "ERN5623584A", gender: "M" },
+    "10612200": { status: "PASS", name: "Manoj Gharti Magar", regNumber: "ERN5623705A", gender: "M" },
+    "10612211": { status: "PASS", name: "Supriya Bhusal", regNumber: "ERN5623721A", gender: "F" },
+    "10612222": { status: "PASS", name: "Mo Mahafuj Ali", regNumber: "ERN5623732A", gender: "M" },
+    "10612237": { status: "PASS", name: "Shreekrishna Adhikari", regNumber: "ERN5623759A", gender: "M" },
+    "10612271": { status: "FAIL", name: "Khagendra B K", regNumber: "ERN5623796A", gender: "M" },
+    "10612306": { status: "PASS", name: "Padama Singh Dangi", regNumber: "ERN5623839A", gender: "F" },
+    "10612321": { status: "FAIL", name: "Dhani Khadka", regNumber: "ERN5623862A", gender: "F" },
+    "10612346": { status: "PASS", name: "Kebi Khadka", regNumber: "ERN5623896A", gender: "M" },
+    "10612359": { status: "PASS", name: "Sabin Yogi", regNumber: "ERN5623916A", gender: "M" },
+    "10612369": { status: "FAIL", name: "Sahil Mohammad", regNumber: "ERN5623932A", gender: "M" },
+    "10612375": { status: "FAIL", name: "Sabita Pokhrel", regNumber: "ERN5623941A", gender: "F" },
+    "10612391": { status: "PASS", name: "Hem Raj Dangi", regNumber: "ERN5623960A", gender: "M" },
+    "10612408": { status: "PASS", name: "Sharmila Giri", regNumber: "ERN5623984A", gender: "F" },
+    "10612415": { status: "PASS", name: "Rekha Giri", regNumber: "ERN5623997A", gender: "F" },
+    "10612422": { status: "FAIL", name: "Shiva Kumari Oli", regNumber: "ERN5624007A", gender: "F" },
+    "10612429": { status: "PASS", name: "Dilli Bahadhu Nepali", regNumber: "ERN5624017A", gender: "M" },
+    "10612440": { status: "PASS", name: "Amar Gharti Magar", regNumber: "ERN5624032A", gender: "M" },
+    "10612447": { status: "PASS", name: "Prince K C", regNumber: "ERN5624044A", gender: "M" },
+    "10612455": { status: "PASS", name: "Bijay Chaudhary", regNumber: "ERN5624056A", gender: "M" },
+    "10612473": { status: "PASS", name: "Asha KC", regNumber: "ERN5624085A", gender: "F" },
+    "10612493": { status: "PASS", name: "Preeti Chaudhary", regNumber: "ERN5624114A", gender: "F" },
+    "10612497": { status: "FAIL", name: "Dipak K C", regNumber: "ERN5624119A", gender: "M" },
+    "10612516": { status: "FAIL", name: "Bijaya Budhathoki", regNumber: "ERN5624145A", gender: "M" },
+    "10612531": { status: "PASS", name: "Usha Kawor Magar", regNumber: "ERN5624168A", gender: "F" },
+    "10612546": { status: "PASS", name: "Rajendra Dangi", regNumber: "ERN5624189A", gender: "M" },
+    "10612570": { status: "PASS", name: "Jaggu Chaudhary", regNumber: "ERN5624223A", gender: "M" },
+    "10612581": { status: "PASS", name: "Bharat Chaudhary", regNumber: "ERN5624237A", gender: "M" },
+    "10612588": { status: "PASS", name: "Yogen Budha Magar", regNumber: "ERN5624247A", gender: "M" },
+    "10612601": { status: "PASS", name: "Santosh Puri", regNumber: "ERN5624262A", gender: "M" },
+    "10612607": { status: "PASS", name: "Sarjan Chaudhary", regNumber: "ERN5624272A", gender: "M" },
+    "10612622": { status: "PASS", name: "Tarjan Chaudhary", regNumber: "ERN5624292A", gender: "M" },
+    "10612628": { status: "PASS", name: "Nokhi Ram Oli", regNumber: "ERN5624303A", gender: "M" },
+    "10612643": { status: "FAIL", name: "Ganesh B K", regNumber: "ERN5624325A", gender: "M" },
+    "10612650": { status: "PASS", name: "Ramesh Sarki", regNumber: "ERN5624332A", gender: "M" },
+    "10612663": { status: "PASS", name: "Jhuplal Oli", regNumber: "ERN5624356A", gender: "M" },
+    "10612736": { status: "PASS", name: "Bikash Pun Magar", regNumber: "ERN5624478A", gender: "M" }
+  };
+
+  // DOM elements
+  const inputField = document.getElementById('applicantIdInput');
+  const checkBtn = document.getElementById('checkBtn');
+  const resultContainer = document.getElementById('resultContainer');
+  const warningSpan = document.getElementById('inputWarning');
+
+  function clearWarning() { warningSpan.innerHTML = ''; }
+  function showInputWarning(msg) { warningSpan.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${msg}`; }
+
+  let isLoading = false;
+
+  function showLoading() {
+    isLoading = true;
+    checkBtn.disabled = true;
+    resultContainer.innerHTML = `<div class="loading-spinner"><div class="spinner"></div><span class="loading-text">Verifying records...</span></div>`;
+  }
+  function hideLoading() { isLoading = false; checkBtn.disabled = false; }
+
+  function renderResult(applicantId) {
+    const trimmedId = applicantId.trim();
+    if (trimmedId === "") { showInputWarning("Applicant ID cannot be empty"); resultContainer.innerHTML = ''; return false; }
+    const record = EXAM_DATA[trimmedId];
+    if (!record) {
+      resultContainer.innerHTML = `<div class="result-message notfound-bg"><div class="result-status-icon"><i class="fas fa-file-alt"></i></div><div class="result-main-text">❌ No Entry Found</div><div style="margin-top:8px;">Applicant ID ${trimmedId} not matched.</div><hr><div><i class="fas fa-info-circle"></i> Contact TMO Dang if error.</div></div>`;
+      return false;
+    }
+    const isPass = record.status === "PASS";
+    const applicantName = record.name || "—";
+    const regNum = record.regNumber || "—";
+    const extraInfo = `<div class="extra-details"><i class="fas fa-user"></i> ${applicantName} &nbsp;|&nbsp; <i class="fas fa-hashtag"></i> ${regNum}</div>`;
+    if (isPass) {
+      resultContainer.innerHTML = `<div class="result-message pass-bg"><div class="result-status-icon">🎉 ✅</div><div class="result-main-text">Congratulations! You are PASS ✅</div><div style="margin-top:6px;">Successfully cleared written exam.</div>${extraInfo}</div>`;
+      canvasConfetti({ particleCount: 130, spread: 80, origin: { y: 0.6 }, startVelocity: 18, colors: ['#1e6f9e', '#2b9b5e', '#ffd966'] });
+      canvasConfetti({ particleCount: 40, spread: 110, origin: { y: 0.5, x: 0.3 } });
+    } else if (record.status === "ABSENT") {
+      resultContainer.innerHTML = `<div class="result-message fail-bg"><div class="result-status-icon">⚠️ 📋</div><div class="result-main-text">ABSENT</div><div style="margin-top:6px;">You were absent for the exam.</div>${extraInfo}</div>`;
+    } else {
+      resultContainer.innerHTML = `<div class="result-message fail-bg"><div class="result-status-icon">😔 ❌</div><div class="result-main-text">Sorry, You are FAIL ❌</div><div style="margin-top:6px;">Better luck next time. Prepare for re-examination.</div>${extraInfo}</div>`;
+    }
+    return true;
+  }
+
+  function performCheck() {
+    clearWarning();
+    const applicantId = inputField.value;
+    if (!applicantId.trim()) { showInputWarning("Please enter a valid Applicant ID."); resultContainer.innerHTML = ''; return; }
+    showLoading();
+    setTimeout(() => { renderResult(applicantId); hideLoading(); }, 400);
+  }
+
+  checkBtn.addEventListener('click', () => { if (!isLoading) performCheck(); });
+  inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter' && !isLoading) performCheck(); });
+  inputField.addEventListener('input', () => { clearWarning(); if (!isLoading) resultContainer.innerHTML = ''; });
+
+  // popup close
+  const popup = document.getElementById('routinePopup');
+  const closePopup = document.getElementById('closePopupBtn');
+  if (closePopup) closePopup.addEventListener('click', () => { if(popup) popup.style.display = 'none'; });
+</script>
+</body>
+</html>
